@@ -23,7 +23,7 @@ When ready to implement, run /opsx:apply
 
 **Store selection:** If the user names a store (a store is a standalone OpenSpec repo registered on this machine) or the work lives in one, run `openspec store list --json` to discover registered store ids, then pass `--store <id>` on the commands that read or write specs and changes (`new change`, `status`, `instructions`, `list`, `show`, `validate`, `archive`, `doctor`, `context`). Other commands do not take the flag. Hints printed by commands already carry the flag; keep it on follow-ups. Without a store, commands act on the nearest local `openspec/` root.
 
-**Input**: The user's request should include a change name (kebab-case) OR a description of what they want to build.
+**Input**: The user's request should include a proposed change name OR a description of what they want to build.
 
 **Steps**
 
@@ -32,11 +32,16 @@ When ready to implement, run /opsx:apply
    Use the **AskUserQuestion tool** (open-ended, no preset options) to ask:
    > "What change do you want to work on? Describe what you want to build or fix."
 
-   From their description, derive a kebab-case name (e.g., "add user authentication" → `add-user-auth`).
-
    **IMPORTANT**: Do NOT proceed without understanding what the user wants to build.
 
 2. **Create the change directory**
+
+   Run `openspec context --json` (with `--store <id>` when applicable) to resolve the OpenSpec root. If no root is resolved, stop before scaffolding. Read `<root.path>/openspec/config.yaml` before choosing the ID. Use `config.yml` only when `config.yaml` is absent.
+
+   Before running `openspec new change`, apply the `OpenSpec change naming` guidance in the config's `context` to the final ID, including when the user suggests a name. If the project defines no naming convention, use a descriptive kebab-case ID.
+
+   If a store is selected, append `--store <id>` to the OpenSpec commands below.
+
    ```bash
    openspec new change "<name>"
    ```

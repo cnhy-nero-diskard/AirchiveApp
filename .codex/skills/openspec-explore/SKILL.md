@@ -101,6 +101,12 @@ Think freely. When insights crystallize, you might offer:
 - "This feels solid enough to start a change. Want me to create a proposal?"
 - Or keep exploring - no pressure to formalize
 
+If the user asks to capture the exploration as a new change, scaffold it and write only the artifacts they requested.
+
+Run `openspec context --json` (with `--store <id>` when applicable) to resolve the OpenSpec root. If no root is resolved, stop before scaffolding. Read `<root.path>/openspec/config.yaml` before choosing the ID. Use `config.yml` only when `config.yaml` is absent. Use the `OpenSpec change naming` guidance in the selected root's config `context` to choose the final ID before scaffolding. If the project defines no naming convention, use a descriptive kebab-case ID.
+
+Run `openspec new change "<name>"` to create the scaffold. Use `openspec status --change "<name>" --json` and `openspec instructions <artifact-id> --change "<name>" --json` to resolve paths and follow the template, context and rules for the requested artifacts. Keep `--store <id>` on each command when a store is selected.
+
 ### When a change exists
 
 If the user mentions a change or you detect one is relevant:
