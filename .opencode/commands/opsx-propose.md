@@ -31,7 +31,7 @@ Otherwise, with no root, what happens next depends on how this workflow was reac
 
 In both branches, never create the root as a side effect: do not run `openspec init` until the user asks for it, do not hand-create `openspec/` files, and do not let a command create it.
 
-**Input**: The argument after `/opsx-propose` is the change name (kebab-case), OR a description of what the user wants to build.
+**Input**: The argument after `/opsx-propose` is a proposed change name, OR a description of what the user wants to build.
 **Provided arguments**: $ARGUMENTS
 
 **Steps**
@@ -40,8 +40,6 @@ In both branches, never create the root as a side effect: do not run `openspec i
 
    If no input is provided, ask the user (open-ended, no preset options):
    > "What change do you want to work on? Describe what you want to build or fix."
-
-   From their description, derive a kebab-case name (e.g., "add user authentication" → `add-user-auth`).
 
    **IMPORTANT**: Do NOT proceed without understanding what the user wants to build.
 
@@ -68,6 +66,8 @@ In both branches, never create the root as a side effect: do not run `openspec i
    Otherwise, omit `--schema` to preserve the configured default.
 
 4. **Create the change directory**
+
+   Before running `openspec new change`, apply the `OpenSpec change naming` guidance in the config's `context` to the final ID, including when the user suggests a name. If the project defines no naming convention, use a descriptive kebab-case ID.
 
    Choose one schema form below. If a registered store is selected, append `--store "<store-id>"` to that command and each later OpenSpec command shown below that accepts `--store`.
 
