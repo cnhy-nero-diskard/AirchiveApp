@@ -1,23 +1,36 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+context: |
+  ### OpenSpec change naming
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+  Name new change folders `[issueNNN-][<series-id>-<order>-]<type>-<topic>-<impact>`.
+  Brackets mark optional prefixes. Read these rules before running `openspec new change`
+  for a proposal or when capturing exploration as a new change.
+
+  - Give each change its own `<type>-<topic>`. Choose the type by primary intent:
+    `fix`, `refactor`, `enhancement`, `feature`, `perf`, `security`, `docs`,
+    `test`, `build`, `ci`, `deps`, or `chore`. Use a short lowercase kebab-case topic.
+  - For issue-derived work, prefix the ID with `issueNNN-` using the primary GitHub
+    issue number, zero-padded to at least three digits. Keep all digits of longer numbers.
+  - For a linked series, choose one short, unique lower camelCase identifier such as
+    `syncCore`. Use its lowercase form (`synccore`) in the folder ID, followed by
+    the one-based implementation order. Omit the identifier and order for standalone changes.
+  - End with the estimated release impact. Use `patch` for compatible fixes or maintenance,
+    `minor` for compatible new functionality or deprecation, and `major` for breaking changes.
+
+  Examples
+  - `fix-sync-retry-patch`
+  - `issue042-fix-session-restore-patch`
+  - `synccore-1-refactor-retry-policy-patch`
+  - `synccore-2-enhancement-retry-controls-minor`
+  - `issue1234-synccore-3-feature-replace-sync-api-major`
+
+  Keep existing change IDs and capability spec paths unchanged.
+
+rules:
+  proposal:
+    - Link the primary GitHub issue when the change is derived from one.
+    - For a linked series, record the shared lower camelCase identifier and the implementation order, and list prerequisites by their exact change IDs.
 
 # Per-operation guidance (optional)
 # Add advisory guidance for how apply and archive work should be conducted.
