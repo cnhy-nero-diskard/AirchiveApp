@@ -27,7 +27,7 @@ When the current owner and AC have an archive, Energy SHALL offer a Jump to date
 
 #### Scenario: Day with imported readings
 - **WHEN** the owner selects a date with an imported daily total
-- **THEN** Day SHALL show the labeled ThinQ daily total and available hourly values in kWh with the captured-hour count
+- **THEN** Day SHALL show the labeled ThinQ daily total as the primary reported measure when no usable finalized LG total is locally available, and show available hourly values in kWh with the captured-hour count
 - **AND** the app SHALL show explicit zero readings as zero, keep missing hourly values unavailable, and mark a difference beyond display rounding between the captured hours and the reported total
 
 #### Scenario: Day with no ThinQ history
@@ -35,12 +35,54 @@ When the current owner and AC have an archive, Energy SHALL offer a Jump to date
 - **THEN** Day SHALL label the ThinQ history unavailable for that date
 
 #### Scenario: Week or month with overlapping sources
-- **WHEN** a date has a usable finalized collector total and an imported ThinQ daily total
+- **WHEN** a date has a usable locally available finalized collector total and an imported ThinQ daily total
 - **THEN** Week and Month SHALL use the finalized collector total for the date's reported daily measure and label any sampled subtotal independently
 
 #### Scenario: Week or month with archive coverage
-- **WHEN** a date has an imported ThinQ daily total and lacks a usable finalized collector total
+- **WHEN** a date has an imported ThinQ daily total and lacks a usable locally available finalized collector total
 - **THEN** Week and Month SHALL show the imported total as the labeled daily measure for that date
+
+### Requirement: Energy reported totals and sampled evidence stay separate
+Energy SHALL choose one locally available measure per closed Manila date: usable finalized LG first, then ThinQ. A ThinQ `no_history` row SHALL NOT hide collector data. Day SHALL label its date's source/status. Week/Month SHALL sum one measure per reported date, show reported/missing-date counts and source composition, and never treat missing dates as zero. Sampled subtotal, query/measured coverage, and sample freshness SHALL remain separate and never be added to reported totals.
+
+#### Scenario: Archive-only day reports explicit zero
+- **WHEN** the selected date has an imported ThinQ daily total of zero and no locally available usable finalized LG total
+- **THEN** the primary Energy summary SHALL show `0` kWh from ThinQ rather than an em dash, while the chart SHALL preserve explicit zero and unavailable-hour states
+
+#### Scenario: No reported measure keeps the sampled label
+- **WHEN** the selected period has usable collector samples but no locally available usable finalized LG or ThinQ daily total
+- **THEN** the primary summary SHALL retain the sampled subtotal with an explicit sampled label and SHALL NOT present it as a reported total or measured zero
+
+#### Scenario: Day has both collector and ThinQ readings
+- **WHEN** the selected date has a usable locally available finalized LG total and collector intervals as well as an imported ThinQ total and hours
+- **THEN** the primary reported measure SHALL use the LG total, and Day SHALL retain the collector chart and its quality evidence while showing the ThinQ total and hours separately
+- **AND** neither source's hours SHALL be spliced into the other source's chart or subtotal
+
+#### Scenario: No-history archive row does not hide collector data
+- **WHEN** the selected date has a ThinQ `no_history` row and collector observations, including usable, missing, or invalid samples
+- **THEN** Energy SHALL retain the collector chart and its quality evidence and label ThinQ history unavailable; a usable finalized LG total remains the reported primary measure, otherwise the sampled subtotal remains explicitly sampled rather than being hidden or relabeled as ThinQ
+
+#### Scenario: Archive-only month reports imported totals
+- **WHEN** a Month has imported totals for its closed dates and no locally available usable finalized LG totals
+- **THEN** the primary summary SHALL show the sum of one ThinQ total per reported date with the ThinQ source and reported/missing-date counts
+- **AND** explicit zero totals SHALL remain zero, and the sampled subtotal, coverage, and latest usable-sample freshness SHALL remain separate
+
+#### Scenario: Mixed period counts overlap and missing dates
+- **WHEN** a Week or Month contains a date with both a usable finalized LG total and a ThinQ total, archive-only dates, dates with no reported total, and sampled intervals
+- **THEN** the primary summary SHALL sum one selected reported total per reported date, label the sum as covering only those dates, show reported and missing date counts and source composition, and SHALL NOT count missing dates as zero
+- **AND** overlapping dates SHALL use the LG total once, source composition SHALL count the selected source per date, and sampled subtotal, query/measured coverage, and latest usable-sample freshness SHALL remain separate and SHALL NOT be added to the reported total
+
+#### Scenario: Older imported date has no locally cached finalized total
+- **WHEN** an imported date is older than the bounded finalized-total cache and no usable finalized total for that date is in local history
+- **THEN** Week and Month SHALL label the ThinQ total as the fallback reported measure, and selecting the range SHALL NOT imply that the observation range loader fetched a finalized total
+
+#### Scenario: Usable finalized total arrives after archive fallback
+- **WHEN** a usable finalized LG total for an archived date later becomes locally available
+- **THEN** Energy SHALL use that LG total for the date without adding it to the ThinQ total, while preserving the archive for separate display and future fallback
+
+#### Scenario: Unusable finalized total does not override archive
+- **WHEN** a locally stored LG daily total for an archived date is unfinalized, invalid, or has an unrecognized unit
+- **THEN** Energy SHALL continue to use the ThinQ daily total for that date and SHALL keep the archive intact
 
 ## MODIFIED Requirements
 

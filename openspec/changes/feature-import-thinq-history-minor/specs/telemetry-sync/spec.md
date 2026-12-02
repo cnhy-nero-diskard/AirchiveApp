@@ -42,10 +42,22 @@ The app SHALL commit a confirmed import atomically to the local partition for th
 - **THEN** the app SHALL remove the imported archive with the affected history partition
 - **AND** when imported history exists, the clear or account action SHALL explain archive removal before the owner confirms
 
+### Requirement: Pending imports are fenced to their launch context
+The import flow SHALL bind selection, parsing, preview, confirmation, and commit to the exact owner session and local-history state present when file selection starts. Any session transition, including same-UID reauthentication, or a successful clear of that partition SHALL invalidate pending work; invalidated work SHALL NOT write or report success.
+
+#### Scenario: Owner session changes while import is pending
+- **WHEN** the owner changes A→B→A, or signs out and reauthenticates as the same UID, while selection, parsing, or preview is in flight
+- **THEN** late picker, parse, preview, or confirmation results SHALL be discarded and SHALL NOT write archive data or show import success
+
+#### Scenario: Clear races with import confirmation
+- **WHEN** a successful history clear and a confirmed import race for the same partition
+- **THEN** if clear completes first, the pending import SHALL be discarded without a write; if import commit completes first, clear SHALL remove that archive before clear completes
+- **AND** an invalidated import SHALL NOT report success after invalidation
+
 ## MODIFIED Requirements
 
 ### Requirement: Cached history remains honest offline
-The app SHALL present cached history without network access, show the time and outcome of the last successful refresh, and distinguish missing or null energy intervals from measured zero. Cache contents SHALL be scoped to the signed-in owner, Firebase project, and device.
+The app SHALL present cached collector or imported ThinQ history without network access, distinguish local import availability from remote collector-sync status, show the time and outcome of the last successful refresh only when one exists, and distinguish missing or null energy intervals from measured zero. Cache contents SHALL be scoped to the signed-in owner, Firebase project, and device.
 
 #### Scenario: Open while offline
 - **WHEN** the app opens without connectivity after a previous successful sync
@@ -54,3 +66,13 @@ The app SHALL present cached history without network access, show the time and o
 #### Scenario: No cached data while offline
 - **WHEN** the app opens without connectivity and the current partition has neither cached collector history nor imported ThinQ history
 - **THEN** it SHALL show an explanatory empty state and retry action
+
+#### Scenario: Archive-only history after restart with no sync metadata
+- **WHEN** the owner reopens the app offline after restart with imported ThinQ history, no collector history, and null sync metadata
+- **THEN** Home, Settings, and Energy SHALL recognize the archive as locally available history and distinguish it from remote collector sync
+- **AND** the app SHALL NOT invent a successful-sync time, collector freshness, or remote query coverage, and SHALL retain the collector retry action
+
+#### Scenario: Archive-only history remains available after remote failure
+- **WHEN** a remote history refresh is offline or denied while the partition contains imported ThinQ history but no collector history
+- **THEN** the app SHALL keep the archive visible, identify the remote sync/access outcome separately from local import availability, and offer retry or access recovery
+- **AND** the app SHALL NOT fabricate successful-sync metadata or remote query coverage
