@@ -2,8 +2,8 @@
 
 ## 1. Parse and review the export
 
-- [ ] 1.1 Implement the shared ThinQ CSV parser and check preview counts with synthetic files that include explicit zero, missing tooltips, no-history days, and the 23:00 to midnight interval.
-- [ ] 1.2 Test rejection of malformed files, duplicate or missing hour rows, inconsistent totals, and current or future Manila dates. Check the rounding boundary and verify a flagged discrepancy preserves the reported total.
+- [ ] 1.1 Implement the shared ThinQ CSV parser and check separate preview counts for incomplete-coverage differences and inconsistencies with synthetic files that include explicit zero, missing tooltips, no-history days, and the 23:00 to midnight interval.
+- [ ] 1.2 Test rejection of malformed files, duplicate or missing hour rows, inconsistent totals, and current or future Manila dates. Cover complete and incomplete days with both difference directions, explicit-zero readings, equality at the rounding allowance and the first representable input beyond it; verify the signed difference, classification, and preservation of reported values.
 
 ## 2. Store owner-local history
 
@@ -19,7 +19,7 @@
 
 ## 4. Integrate the archive into Energy
 
-- [ ] 4.1 Add direct date selection and the labeled archive Day view. Verify the primary card and chart for archive-only zero, overlapping collector and ThinQ readings, and `no_history` with collector observations; cover gaps, hourly selection, and discrepancy notices while preserving collector quality evidence and keeping the sources unspliced.
+- [ ] 4.1 Add direct date selection and the labeled archive Day view. Verify the primary card and chart for archive-only zero, overlapping collector and ThinQ readings, and `no_history` with collector observations; cover gaps, hourly selection, accessible incomplete-coverage and inconsistency notices with signed differences, while preserving collector quality evidence and keeping the sources unspliced.
 - [ ] 4.2 Add reported daily measures to Week and Month. Verify the primary card and chart use one selected total per closed date, collector-over-archive precedence, archive fallback, source composition, reported/missing-date counts, and sampled subtotal/coverage/freshness kept separate.
 - [ ] 4.3 Verify an older imported date absent from the bounded finalized-total cache uses labeled archive fallback; then add a usable local finalized total and invalid, unfinalized, and unknown-unit totals, confirming the measure updates only for the usable total without deleting or double-counting the archive.
 

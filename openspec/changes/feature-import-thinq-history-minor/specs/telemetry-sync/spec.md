@@ -14,9 +14,21 @@ Airchive SHALL validate the full CSV before offering to save it. Every included 
 - **WHEN** a file includes a malformed value, unsupported status, inconsistent daily total, duplicate or missing hour row, or current or future day
 - **THEN** the app SHALL reject the file as a unit and identify the row or date when available
 
-#### Scenario: Hourly readings differ from the daily total
-- **WHEN** the absolute difference between the sum of readable hours and the reported daily total exceeds 0.005 kWh for each readable hour plus 0.005 kWh for the daily total
-- **THEN** the app SHALL flag the date for review and preserve the reported values if the owner confirms import
+### Requirement: ThinQ daily and hourly energy is reconciled without inventing readings
+Reconciliation SHALL use integer Wh and the signed difference reported daily Wh minus the sum of readable hourly Wh, with an allowance of 5 Wh per readable hour plus 5 Wh for the daily total; a difference equal to the allowance SHALL be within display rounding. The app SHALL preserve both measures and SHALL NOT allocate a difference to unread hours.
+
+#### Scenario: Higher reported total with unread hours
+- **WHEN** the reported daily total exceeds the readable-hour sum by more than the rounding allowance and at least one hour is unread
+- **THEN** the app SHALL classify the date as incomplete coverage, not an inconsistency, because unread hours may account for the difference
+- **AND** it SHALL preserve the reported total, readable-hour sum, and signed difference without allocating the difference to unread hours
+
+#### Scenario: Hourly readings are inconsistent with the daily total
+- **WHEN** the readable-hour sum exceeds the reported daily total by more than the rounding allowance, or all 24 hours are readable and the absolute difference exceeds the allowance in either direction
+- **THEN** the app SHALL flag the date as an inconsistency for review and preserve the reported total, readable-hour sum, and signed difference if the owner confirms import
+
+#### Scenario: Difference is within display rounding
+- **WHEN** the absolute difference between the readable-hour sum and reported daily total is equal to or less than the rounding allowance
+- **THEN** the app SHALL treat the values as within display rounding and SHALL NOT count the date as incomplete-coverage difference or inconsistency
 
 ### Requirement: ThinQ history is saved within the current local partition
 The app SHALL commit a confirmed import atomically to the local partition for the Firebase project, signed-in owner, and configured AC that started it. Imported records SHALL be stored as their own daily totals and one-hour readings. The import SHALL perform no Firestore writes and SHALL preserve collector observations, finalized totals, stored coverage, and sync markers.

@@ -8,7 +8,8 @@ Android Settings SHALL offer ThinQ CSV import under History for the signed-in ow
 #### Scenario: Preview a valid export
 - **WHEN** the owner selects a valid ThinQ CSV
 - **THEN** the app SHALL show the date range, counts of daily totals and readable hours, and counts of no-history days and unread hours on days with totals
-- **AND** it SHALL report how many dates have a discrepancy beyond display rounding when any are found
+- **AND** it SHALL show separate counts for dates with incomplete-coverage differences (reported total exceeds the readable-hour sum beyond rounding while hours are unread) and inconsistent readings (readable-hour sum exceeds the reported total beyond rounding, or a complete day differs in either direction)
+- **AND** for either beyond-rounding difference it SHALL expose the reported total, readable-hour sum, and signed difference in accessible text
 
 #### Scenario: Review an update to imported dates
 - **WHEN** the owner reviews a CSV for import
@@ -28,7 +29,9 @@ When the current owner and AC have an archive, Energy SHALL offer a Jump to date
 #### Scenario: Day with imported readings
 - **WHEN** the owner selects a date with an imported daily total
 - **THEN** Day SHALL show the labeled ThinQ daily total as the primary reported measure when no usable finalized LG total is locally available, and show available hourly values in kWh with the captured-hour count
-- **AND** the app SHALL show explicit zero readings as zero, keep missing hourly values unavailable, and mark a difference beyond display rounding between the captured hours and the reported total
+- **AND** the app SHALL show explicit zero readings as zero and keep missing hourly values unavailable
+- **AND** when a difference exceeds display rounding, an accessible notice SHALL include the reported total, readable-hour sum, and signed difference (reported total minus readable-hour sum); it SHALL label a higher reported total with unread hours as incomplete coverage and identify the unread-hour count without assigning the difference to those hours
+- **AND** it SHALL label a readable-hour sum above the reported total, or a complete day differing in either direction, as inconsistent readings
 
 #### Scenario: Day with no ThinQ history
 - **WHEN** the CSV reports no history for the selected date
