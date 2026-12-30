@@ -13,6 +13,14 @@ and see how much energy it used over a day, week, or month.
 Live state and recorded history refresh independently. A recent energy reading
 doesn't tell you whether the AC is reachable right now.
 
+## Screenshots
+
+| Home | Energy | History |
+| :---: | :---: | :---: |
+| <img src="docs/verification/shared-instrument/captures/matrix-synthetic-shell-detailed-Home-light-scale-1.0.png" width="240" alt="Home with temperature controls and today’s energy use"> | <img src="docs/verification/shared-instrument/captures/matrix-synthetic-shell-detailed-Energy-dark-scale-1.0.png" width="240" alt="Daily energy use and gaps in five-minute readings in dark mode"> | <img src="docs/verification/shared-instrument/captures/matrix-synthetic-shell-detailed-History-light-scale-1.0.png" width="240" alt="Cached readings and sync status"> |
+
+These Android screenshots use sample data. Select an image to view it at full size.
+
 ## Build the Android app
 
 Use JDK 25 to match CI. Install Android SDK Platform 36 and Build Tools 36.0.0,
