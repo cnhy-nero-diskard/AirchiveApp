@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Airchive launcher glyph: an A whose crossbar is a breeze, over three
+     rising energy bars. Drawn on the 108dp adaptive canvas and scaled by 2/3
+     about the centre so the glyph keeps its approved proportions inside the
+     visible 72dp tile and stays within the 66dp safe zone. The same white
+     glyph doubles as the themed-icon (monochrome) layer. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.6667"
+        android:scaleY="0.6667">
+        <path
+            android:pathData="M30,84 L54,26 L78,84"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M40,60 C45,53 50,53 54,59 S63,65 68,58"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="6"
+            android:strokeLineCap="round" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M45.5,77 h2.0 a1.5,1.5 0 0 1 1.5,1.5 v4.0 a1.5,1.5 0 0 1 -1.5,1.5 h-2.0 a1.5,1.5 0 0 1 -1.5,-1.5 v-4.0 a1.5,1.5 0 0 1 1.5,-1.5 z M53.0,73 h2.0 a1.5,1.5 0 0 1 1.5,1.5 v8.0 a1.5,1.5 0 0 1 -1.5,1.5 h-2.0 a1.5,1.5 0 0 1 -1.5,-1.5 v-8.0 a1.5,1.5 0 0 1 1.5,-1.5 z M60.5,69 h2.0 a1.5,1.5 0 0 1 1.5,1.5 v12.0 a1.5,1.5 0 0 1 -1.5,1.5 h-2.0 a1.5,1.5 0 0 1 -1.5,-1.5 v-12.0 a1.5,1.5 0 0 1 1.5,-1.5 z" />
+    </group>
+</vector>

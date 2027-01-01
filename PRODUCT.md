@@ -44,7 +44,7 @@ A personal companion combining LG ThinQ live state and supported controls with A
 
 ## Brand Commitments
 
-Home Instrument: porcelain surfaces, slate text, restrained cobalt accents, and paired instrument-like readouts that give comfort and energy equal prominence. Preserve familiar native controls and clear measurement labels. The owner selected an image-first refinement workflow. No new logo or custom illustration has been approved.
+Home Instrument: porcelain surfaces, slate text, restrained cobalt accents, and paired instrument-like readouts that give comfort and energy equal prominence. Preserve familiar native controls and clear measurement labels. The owner selected an image-first refinement workflow. No new logo or custom illustration has been approved beyond the launcher icon: the owner approved the "Wave A" app icon on 2026-12-13 (white A with a breeze crossbar and three rising energy bars on Restrained Cobalt; source `docs/brand/app-icon.svg`).
 
 ## Evidence on Hand
 
